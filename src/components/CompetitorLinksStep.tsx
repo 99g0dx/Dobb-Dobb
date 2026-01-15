@@ -43,10 +43,13 @@ export function CompetitorLinksStep({
 
   const loadLinks = async () => {
     try {
+      console.log('[CompetitorLinksStep] Loading links for campaign:', campaignId);
       const data = await CompetitorLinksAPI.getLinks(campaignId);
+      console.log('[CompetitorLinksStep] Loaded links:', data);
+      console.log('[CompetitorLinksStep] Links count:', data.length);
       setLinks(data);
     } catch (err) {
-      console.error('Failed to load links:', err);
+      console.error('[CompetitorLinksStep] Failed to load links:', err);
     }
   };
 

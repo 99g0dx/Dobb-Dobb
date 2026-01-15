@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Check, ChevronRight } from 'lucide-react';
 import { AVAILABLE_ARTISTS, AVAILABLE_MARKETS } from '../services/mockData';
 import { useAppStore } from '../store/useAppStore';
@@ -25,6 +25,15 @@ export function CampaignIntake({ onComplete, onCancel }: CampaignIntakeProps) {
     markets: [] as string[],
   });
 
+  // Ensure campaignId exists when reaching Step 3
+  useEffect(() => {
+    if (currentStep === 3 && !campaignId) {
+      const newCampaignId = Math.random().toString(36).substr(2, 9);
+      setCampaignId(newCampaignId);
+      console.log('[CampaignIntake] Generate campaignId:', newCampaignId);
+    }
+  }, [currentStep, campaignId]);
+
   const toggleArtist = (artist: string) => {
     setFormData(prev => ({
       ...prev,
@@ -44,12 +53,6 @@ export function CampaignIntake({ onComplete, onCancel }: CampaignIntakeProps) {
   };
 
   const handleNext = () => {
-    // Create campaign ID when moving from Step 2 to Step 3 (for Competitor Links)
-    if (currentStep === 2 && !campaignId) {
-      const newCampaignId = Math.random().toString(36).substr(2, 9);
-      setCampaignId(newCampaignId);
-    }
-
     if (currentStep < 4) {
       setCurrentStep((currentStep + 1) as Step);
     }
